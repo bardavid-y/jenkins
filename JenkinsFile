@@ -42,13 +42,12 @@ pipeline {
    }
    post {
        success {
-         echo "תהליך עבר פייפליין בהצלחה "
+         echo "ok"
 
        }
 
        failure {
-         echo "תהליך עבר פייפליין נכשל "
-         
+         echo "not ok"
        }
     }
 }

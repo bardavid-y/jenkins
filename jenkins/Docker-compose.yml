@@ -1,6 +1,6 @@
 services:
   jenkins:
-    build:
+    build: .
     container_name: jenkins
     user: root
     ports:
@@ -8,8 +8,8 @@ services:
       - "5050:5050"
     volumes:
       - jenkins_home:/var/jenkins_home
-      - /var/run/docker.sock:/var/docker.sock
+      - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped
-  volumes:
-    jenkins_home:
-    
+
+volumes:
+  jenkins_home:

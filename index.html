@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Greets Factory</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #333;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            padding: 50px 30px;
+            text-align: center;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .emoji {
+            font-size: 70px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 42px;
+            color: #5a4fcf;
+            margin-bottom: 15px;
+        }
+
+        p {
+            min-height: 60px;
+            margin: 25px 0;
+            padding: 20px;
+            border-radius: 15px;
+            background: #f3f1ff;
+            color: #555;
+            font-size: 22px;
+            line-height: 1.5;
+        }
+
+        button {
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            background: #5a4fcf;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #463bb5;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="emoji">😊</div>
+
+        <h1>Greets Factory</h1>
+
+        <p id="greeting">
+            Click the button to get a greeting!
+        </p>
+
+        <button id="greetButton">
+            More Greeting ✨
+        </button>
+
+    </div>
+
+    <script>
+        const greeting = document.getElementById("greeting");
+        const button = document.getElementById("greetButton");
+
+        button.addEventListener("click", async () => {
+            try {
+                const response = await fetch("/api/greets");
+
+                if (!response.ok) {
+                    throw new Error("Failed to get greeting");
+                }
+
+                const data = await response.json();
+
+                greeting.textContent = data.greet || data;
+            } catch (error) {
+                greeting.textContent = "Oops! Couldn't get a greeting 😢";
+                console.error(error);
+            }
+        });
+    </script>
+
+</body>
+</html>

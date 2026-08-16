@@ -7,12 +7,13 @@ const greets = [
   "Wishing you a calm, bright, and beautiful day!",
   "Hope everything goes smoothly for you today!",
   "Make it an amazing day!",
-  "you have good day"
+  "you have good day",
+  "a good year"
 ];
 function randomGreets(){
   const index = Math.floor(Math.random() * greets.length);
   return greets[index];
 
-}
+} 
 
 module.exports = {randomGreets, greets}

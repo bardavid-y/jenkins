@@ -8,7 +8,8 @@ const greets = [
   "Hope everything goes smoothly for you today!",
   "Make it an amazing day!",
   "you have good day",
-  "a good year 200011"
+  "a good year 200011",
+  ""
 ];
 function randomGreets(){
   const index = Math.floor(Math.random() * greets.length);

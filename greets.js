@@ -6,7 +6,8 @@ const greets = [
   "Have a truly fantastic day!",
   "Wishing you a calm, bright, and beautiful day!",
   "Hope everything goes smoothly for you today!",
-  "Make it an amazing day!"
+  "Make it an amazing day!",
+  "you have good day"
 ];
 function randomGreets(){
   const index = Math.floor(Math.random() * greets.length);
